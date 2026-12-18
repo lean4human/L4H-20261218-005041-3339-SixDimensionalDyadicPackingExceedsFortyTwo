@@ -9,4 +9,4 @@ theorem wishpool_solution : wishpool_target_prop := by
   obtain ⟨j, z, hz, heq⟩ := hdiffs x hx y hy
   refine ⟨j, z, hz.1, hz.2, ?_⟩
   intro i
-  simpa only [Pi.sub_apply, Pi.smul_apply, zsmul_eq_mul] using congrFun heq i
+  simpa only [Pi.sub_apply, Pi.smul_apply, zsmul_eq_mul] using! congrFun heq i
