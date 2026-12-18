@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty set and sets of at most 42 points fail the cardinality clause.",
+      "clause": "finite-six-coordinate-packing",
+      "conclusion": "A finite admissible P is sought with the cardinality and pair conditions specified in the other clauses.",
+      "definitions": "Fin 6 → ℤ models the tuples of ℤ⁶. A Finset has distinct elements. The following conjuncts supply admissibility and lattice membership.",
+      "dependencies": "The Lean target imports Mathlib for finite sets, coordinates and sums.",
+      "hypotheses": "The packing ranges over the integer zero-sum lattice. There are no group parameters.",
+      "nonvacuity": "The pinned construction gives a concrete 43-element Finset.",
+      "quantifiers": "There exists one finite packing P. Its points each have six integer coordinates.",
+      "scope_and_credit": "Six-coordinate branch of Genkin’s §6 question. The coordinate-sum-zero lattice has rank five because projection onto the last five coordinates has inverse t ↦ (−sum(t), t).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Cardinality 42 fails and 43 passes. The target allows every larger cardinality that meets admissibility.",
+      "clause": "strict-cardinality-threshold",
+      "conclusion": "The target requires 42 < P.card.",
+      "definitions": "P.card counts the distinct elements of P. More than 42 means at least 43.",
+      "dependencies": "Section 6 after Theorem 15 supplies the reported CP-SAT optimum. Appendix A supplies the 42-point packing.",
+      "hypotheses": "The reported optimum of 42 concerns the origin-containing packings in the closed box of radius 2. It provides the threshold in the question.",
+      "nonvacuity": "Appendix A exhibits 42 points within radius 2. The pinned 43-point construction reaches the next cardinality within radius 5.",
+      "quantifiers": "The witness P must satisfy a strict bound on its natural-number cardinality.",
+      "scope_and_credit": "The optimum claim is attributed to Genkin. The local finite check validates the displayed 42-point witness. The claim of optimality remains the paper’s reported computation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero point belongs to A₅. Subtracting any point of A₅ from a point of A₅ stays in A₅.",
+      "clause": "zero-sum-points",
+      "conclusion": "Every member of the same finite packing is in the six-coordinate zero-sum lattice because its six integer coordinates have sum zero.",
+      "definitions": "Finset.sum Finset.univ x adds the six integer coordinates once each. The locus of such points is A₅.",
+      "dependencies": "Genkin §2 defines Aₙ₋₁ as the zero-sum lattice in ℤⁿ. The theorem’s lift realizes the same equation.",
+      "hypotheses": "The membership premise x ∈ P restricts the sum requirement to the packing points.",
+      "nonvacuity": "The inverse to projection onto the last five coordinates supplies points for every integer tail.",
+      "quantifiers": "Every x that belongs to P has coordinate sum zero.",
+      "scope_and_credit": "The A₅ subscript gives rank five. Genkin’s n = 6 gives six ambient coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "j = 0 permits an unscaled difference. For x = y take j = 0 and z = 0. Reversal replaces z by −z and swaps the two one-sided bounds.",
+      "clause": "dyadic-witness-for-each-pair",
+      "conclusion": "Every member of P−P has a dyadic representation by a point of the source difference set.",
+      "definitions": "The union of 2ʲD₆ over all j ≥ 0 supplies the existential witnesses. The coordinate-sum-zero conjunct puts z in A₅.",
+      "dependencies": "Section 6 defines Dₙ⁽²⁾. The pinned definitions InD and InDyadicD give the same witness data.",
+      "hypotheses": "x and y are members of P. The remaining conjuncts require the one-sided condition on z and the scaled-difference equation.",
+      "nonvacuity": "The constructions at radii 2 and 5 satisfy the pair condition with explicit witnesses.",
+      "quantifiers": "For every ordered pair x,y ∈ P, there exist j ∈ ℕ and z with six integer coordinates. Each pair may use its own j and z.",
+      "scope_and_credit": "The exponents range over all natural numbers. Appendix A’s restricted exponents certify its example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequalities are inclusive. Zero satisfies both. For example, (3,−1,−1,−1,0,0) satisfies the lower alternative and its negative satisfies the upper alternative. A vector such as (2,−3,1,0,0,0) fails both.",
+      "clause": "one-sided-difference-set",
+      "conclusion": "The same z satisfies at least one of the two global bounds.",
+      "definitions": "Together with the previous zero-sum conjunct, the lower alternative minᵢ zᵢ ≥ −1 and the upper alternative maxᵢ zᵢ ≤ 1 define D₆.",
+      "dependencies": "Genkin §2 gives Dₙ = {0} ∪ Bₙ ∪ (−Bₙ). InD at the pinned revision has the same global disjunction.",
+      "hypotheses": "z is the scaled-difference witness for one ordered pair.",
+      "nonvacuity": "A zero-sum witness can have entries beyond 1 in magnitude. Each of the two branches has concrete examples.",
+      "quantifiers": "A single disjunction governs all six coordinates of the same z.",
+      "scope_and_credit": "This is Genkin’s dyadic difference condition used in Lemma 13 and the six-coordinate packing question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "2⁰ = 1. All nonnegative integer powers of 2 are nonzero. The zero difference has the zero witness.",
+      "clause": "scaled-coordinatewise-equality",
+      "conclusion": "The actual difference and the scaled witness agree in all six coordinates.",
+      "definitions": "The coordinate equality means x−y = 2ʲz in ℤ⁶. It equals the pinned InDyadicD equation x−y = 2ʲ • z by evaluation at i, and the coordinate equalities imply the function equality by extensionality.",
+      "dependencies": "This interpretation uses coordinatewise subtraction, integer scalar multiplication and function extensionality.",
+      "hypotheses": "Integer powers of 2 use the natural exponent already chosen for the pair.",
+      "nonvacuity": "The difference (4,−4,0,0,0,0) has witness (1,−1,0,0,0,0) at j = 2.",
+      "quantifiers": "For each pair, the chosen j and z work in every coordinate i ∈ Fin 6.",
+      "scope_and_credit": "It implements the equality in Genkin’s §6 dyadic union and in the pinned packing construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Taking B₀ ≥ 3 ensures B₀ > 2. At B = B₀ the closed bounds include the outermost coordinates. The negated target excludes a witness in every centered box.",
+      "clause": "origin-and-box-equivalence",
+      "conclusion": "A boxed packing at B₀ gives a target witness directly. From a target witness choose p ∈ P, translate by −p, and set B₀ to the maximum of 3 and the finitely many absolute coordinates of the image. That same image works for all B ≥ B₀.",
+      "definitions": "The centered box imposes the inclusive bound |xᵢ| ≤ B in every coordinate. Translation by −p for p ∈ P is a bijection from P onto its translated image.",
+      "dependencies": "The equivalence uses addition and subtraction in A₅, translation invariance of differences and the maximum of a finite collection of integers. It does not require Genkin’s optimality computation or the pinned witness.",
+      "hypotheses": "The strict cardinality bound guarantees p exists. Both P and each coordinate index set are finite.",
+      "nonvacuity": "The pinned witness already contains the origin and fits at B = 5. The same packing works for all integer B ≥ 5.",
+      "quantifiers": "The displayed statement asks for an integer B₀ > 2 such that every integer B ≥ B₀ admits a witness. The target existential over finite ambient packings is equivalent.",
+      "scope_and_credit": "This is the six-coordinate branch of the question after Theorem 15. Genkin posed it. Trureturing gives the affirmative packing witness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a55332c54139a7dfbf89c7627f5aa327dfc31b1b29e29ad2d0a356b0a46e3968",
+  "repository": "lean4human/L4H-20261218-005041-3339-SixDimensionalDyadicPackingExceedsFortyTwo",
+  "reviewer_operation": "site-review-8LwmMMqGiyCR62Fu4hg3EDTvbj6MwzmszY5s3JxJ-e0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README’s statement and assumptions agree with the English administrator record. Its verbal question and equivalence, and the corresponding Simplified Chinese fields, cover the same objects, order of quantifiers, strict cardinality, universal member and pair conditions, and existence of dyadic witnesses. The clauses cover the entire closed Lean proposition. Genkin’s §2 defines Aₙ₋₁ and Dₙ, §6 defines Dₙ⁽²⁾ and provides the n = 6 question, and Appendix A gives the reported 42-point baseline example. The source reports optimality only for the radius-2 origin-containing class. Passing from some larger box to every sufficiently large box uses nesting. Passing between ambient and boxed formulations uses translation and finiteness. The earlier odd-order UMS lower bound of 43 credited to Sun16z [12] concerns group order. The explicit Trureturing packing is geometric prior-solution evidence with its own citation. The five-coordinate branch has a different threshold and box and is outside this target.",
+  "source_digest": "700b9df5b2098ad50f3551ff0e09a89d54c854cb09bfa4233710393f8a34a24f",
+  "target_id": "proposition"
+}

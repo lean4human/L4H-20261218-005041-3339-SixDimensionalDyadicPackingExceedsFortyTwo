@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "6e910bdc9d7910b9bc1a46c704125e527047a1862e91d79fe236ddf1b036c7ba",
-      "source": {
-        "revision": "31f2c0c937273c6830723d8d29e592b8e7ff882d",
-        "path": "README.md",
-        "sha256": "700b9df5b2098ad50f3551ff0e09a89d54c854cb09bfa4233710393f8a34a24f",
-        "authors": [
-          "Vadim Genkin"
-        ],
-        "locator": "§6, after Theorem 15, printed p. 6, six-dimensional branch of “We do not know whether larger boxes allow larger sets”.",
-        "prior_credit": "Vadim Genkin posed the question. The Trureturing development GenkinDyadicPacking gives an affirmative answer with an explicit 43-point packing in six coordinates."
-      },
       "reading": {
         "en": {
           "statement": "Genkin reports that the largest admissible packing containing the origin in $[-2,2]^6$ has $42$ points. Does every sufficiently large centered box $[-B,B]^6$ contain an admissible packing of more than $42$ points containing the origin? In other words, is there an integer $B_0>2$ such that such a packing exists for every integer $B\\ge B_0$?\n\nEquivalently, does any finite admissible packing of more than $42$ points exist in the six-coordinate zero-sum lattice? Translating a packing by the negative of one of its points puts the origin in it, while preserving its size, the zero-sum condition and all pairwise differences. The translated set is finite, so it fits in every sufficiently large centered box.",
@@ -35,7 +23,43 @@
           "title": "根金关于六维二进装填的大盒子问题",
           "value": "形式化提取了根金用于奇数阶群下界的装填问题，明确每个点对的差必须满足的条件，并询问随着盒子增大能否超过原文报告的 42 点门槛。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "42 points fail and 43 suffice under admissibility. The diagonal has j = 0 and z = 0. Reversing a pair negates z. The coordinate bounds and box bounds are inclusive. Threshold B₀ can always be chosen at least 3. The pinned construction uses radius 5.",
+        "correspondence": {
+          "conclusion": "The target asserts an admissible P of cardinality strictly greater than 42. Equivalently, there exists an integer B₀ > 2 such that every integer B ≥ B₀ contains such a packing with the origin.",
+          "correspondence": "The box-to-target implication picks a box and retains its packing. The target-to-box implication translates by the negative of a packing point and bounds the finite image. This preserves cardinality, zero sums and every pairwise difference.",
+          "definitions": "A₅ is the rank-five zero-sum sublattice of ℤ⁶. D₆ contains the zero-sum vectors with every coordinate at least −1 or every coordinate at most 1. D₆⁽²⁾ is the union of all nonnegative powers-of-two dilates of D₆. Admissibility is P ⊆ A₅ and P−P ⊆ D₆⁽²⁾.",
+          "hypotheses": "P is finite, with integer coordinates. Membership restricts the point and pair quantifiers. Pairwise witnesses are integer zero-sum vectors with a natural exponent. The box formulation also requires the origin and inclusive bounds in all six coordinates.",
+          "reviewer": "site-review-8LwmMMqGiyCR62Fu4hg3EDTvbj6MwzmszY5s3JxJ-e0",
+          "scope": "Review covers the frozen English README, English and Simplified Chinese portal content and credit, the exact Lean proposition, Genkin §§2 and 6 and Appendix A, and the pinned Trureturing witness. The separate five-coordinate question, exact smallest successful radius, global packing optimum and UMS classification are outside the claim.",
+          "source_statement": "Vadim Genkin, arXiv:2612.19109v1, §6 after Theorem 15 on printed p. 6, asks whether larger boxes allow larger admissible sets after reporting a maximum of 42 for origin-containing packings in [−2,2]⁶. The checked question is the n = 6 branch."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines only the proposition. The paper’s §2 definitions and §6 dyadic union identify its meaning. GenkinPacking.larger_box_six on lines 339–344 at 060fac089551160835dd585d40de3b7a4de1c0c2 uses packing_spec 5. The pinned theorem is prior-solution evidence and is independent of the frozen target import.",
+        "domains": "Six integer coordinates indexed by Fin 6, one linear equation of rank one, a finite set with natural cardinality, ordered member pairs and exponent j ∈ ℕ. Centered boxes use integer radii. The pinned construction’s parameter d = 5 counts its free tail coordinates.",
+        "evidence": {
+          "audit_sha256": "1ab9a5dcb67d9ae9b6e37f34414dddf9117650b40dbaa3fa9db3e14cfe1a8276",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a55332c54139a7dfbf89c7627f5aa327dfc31b1b29e29ad2d0a356b0a46e3968"
+        },
+        "nonvacuity": "Appendix A supplies 42 admissible points in [−2,2]⁶. GenkinPacking.larger_box_six gives 43 distinct points including zero in [−5,5]⁶. An independent finite arithmetic check of the two displayed constructions passed every ordered pair.",
+        "preparer": "site-publication-31f2c0c937273c6830723d8d29e592b8e7ff882d",
+        "reviewer": "site-review-8LwmMMqGiyCR62Fu4hg3EDTvbj6MwzmszY5s3JxJ-e0",
+        "source_sha256": "700b9df5b2098ad50f3551ff0e09a89d54c854cb09bfa4233710393f8a34a24f",
+        "target_digest": "6e910bdc9d7910b9bc1a46c704125e527047a1862e91d79fe236ddf1b036c7ba"
+      },
+      "source": {
+        "authors": [
+          "Vadim Genkin"
+        ],
+        "locator": "§6, after Theorem 15, printed p. 6, six-dimensional branch of “We do not know whether larger boxes allow larger sets”.",
+        "path": "README.md",
+        "prior_credit": "Vadim Genkin posed the question. The Trureturing development GenkinDyadicPacking gives an affirmative answer with an explicit 43-point packing in six coordinates.",
+        "revision": "31f2c0c937273c6830723d8d29e592b8e7ff882d",
+        "sha256": "700b9df5b2098ad50f3551ff0e09a89d54c854cb09bfa4233710393f8a34a24f"
+      },
+      "state": "ready",
+      "target_digest": "6e910bdc9d7910b9bc1a46c704125e527047a1862e91d79fe236ddf1b036c7ba"
     }
   }
 }
