@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-005041-3339-SixDimensionalDyadicPackingExceedsFortyTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "6e910bdc9d7910b9bc1a46c704125e527047a1862e91d79fe236ddf1b036c7ba",
+      "source": {
+        "revision": "31f2c0c937273c6830723d8d29e592b8e7ff882d",
+        "path": "README.md",
+        "sha256": "700b9df5b2098ad50f3551ff0e09a89d54c854cb09bfa4233710393f8a34a24f",
+        "authors": [
+          "Vadim Genkin"
+        ],
+        "locator": "§6, after Theorem 15, printed p. 6, six-dimensional branch of “We do not know whether larger boxes allow larger sets”.",
+        "prior_credit": "Vadim Genkin posed the question. The Trureturing development GenkinDyadicPacking gives an affirmative answer with an explicit 43-point packing in six coordinates."
+      },
+      "reading": {
+        "en": {
+          "statement": "Genkin reports that the largest admissible packing containing the origin in $[-2,2]^6$ has $42$ points. Does every sufficiently large centered box $[-B,B]^6$ contain an admissible packing of more than $42$ points containing the origin? In other words, is there an integer $B_0>2$ such that such a packing exists for every integer $B\\ge B_0$?\n\nEquivalently, does any finite admissible packing of more than $42$ points exist in the six-coordinate zero-sum lattice? Translating a packing by the negative of one of its points puts the origin in it, while preserving its size, the zero-sum condition and all pairwise differences. The translated set is finite, so it fits in every sufficiently large centered box.",
+          "title": "Genkin’s larger-box question for dyadic packings in six dimensions",
+          "value": "Formalization isolates the packing question behind Genkin’s lower bound for odd-order groups. It fixes the exact difference condition and asks whether the reported 42-point threshold can be exceeded when the box can grow."
+        },
+        "zh": {
+          "statement": "根金报告称，在盒子 $[-2,2]^6$ 中，含原点的容许装填最多有 $42$ 个点。是否每个足够大的中心盒子 $[-B,B]^6$ 都能容纳一个含原点且超过 $42$ 个点的容许装填？也就是说，是否存在整数 $B_0>2$，使得对每个整数 $B\\ge B_0$，这样的装填都存在？\n\n等价地，六坐标零和格中是否存在超过 $42$ 个点的有限容许装填？从装填的每个点减去同一个装填点，就能使装填包含原点，同时保持点数、零和条件以及所有点对的差。平移后的集合是有限的，因此能放进每个足够大的中心盒子。",
+          "title": "根金关于六维二进装填的大盒子问题",
+          "value": "形式化提取了根金用于奇数阶群下界的装填问题，明确每个点对的差必须满足的条件，并询问随着盒子增大能否超过原文报告的 42 点门槛。"
+        }
+      }
+    }
+  }
 }
